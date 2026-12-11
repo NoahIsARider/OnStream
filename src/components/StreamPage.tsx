@@ -38,7 +38,7 @@ export default function StreamPage({ skin, onBack }: StreamPageProps) {
 
   const isStreaming = showCamera || showScreen;
   const streamTitle = STREAM_TITLES[0];
-  const viewerCount = Math.floor(1200 + Math.random() * 800);
+  const [viewerCount] = useState(() => Math.floor(1200 + Math.random() * 800));
 
   const handleStartCamera = useCallback(() => {
     setShowCamera(true);
@@ -178,6 +178,10 @@ export default function StreamPage({ skin, onBack }: StreamPageProps) {
             {/* Pomodoro Timer */}
             <div className="mb-4">
               <PomodoroTimer
+                persist={pomodoro.persist}
+                onPersist={pomodoro.setPersist}
+                history={pomodoro.history}
+                onClearHistory={pomodoro.clearHistory}
                 mode={pomodoro.mode}
                 timeLeft={pomodoro.timeLeft}
                 isRunning={pomodoro.isRunning}

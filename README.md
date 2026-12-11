@@ -160,3 +160,8 @@ Twitch and Bilibili are referenced only as visual styles. This project is unaffi
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+In the timer drawer, enable **Remember timer and history on this device**
+to resume after a reload. Focus history records completed focus sessions
+and can be cleared in the drawer. Alt+P starts or pauses the timer, and
+Alt+R resets it.

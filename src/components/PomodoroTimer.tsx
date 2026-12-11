@@ -15,6 +15,10 @@ interface PomodoroTimerProps {
   onSkip: () => void;
   onSetMode: (mode: TimerMode) => void;
   isBilibili: boolean;
+  persist: boolean;
+  onPersist: (enabled: boolean) => void;
+  history: number[];
+  onClearHistory: () => void;
 }
 
 export default function PomodoroTimer({
@@ -29,7 +33,7 @@ export default function PomodoroTimer({
   onReset,
   onSkip,
   onSetMode,
-  isBilibili,
+  isBilibili, persist, onPersist, history, onClearHistory,
 }: PomodoroTimerProps) {
   const modeLabels: Record<TimerMode, string> = {
     work: "Focus",
@@ -164,6 +168,21 @@ export default function PomodoroTimer({
             {"🍅".repeat(Math.min(completedSessions, 8))}
           </span>
         )}
+      </div>
+      <div className={`mt-4 text-xs ${isBilibili ? "text-gray-700" : "text-[#efeff1]"}`}>
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={persist}
+            onChange={(event) => onPersist(event.target.checked)} />
+          Remember timer and history on this device
+        </label>
+        <p className="mt-2">Alt+P to start or pause · Alt+R to reset</p>
+        <details className="mt-2">
+          <summary>Focus history ({history.length})</summary>
+          <ol className="my-2 max-h-24 overflow-auto">
+            {history.map((ended) => <li key={ended}>{new Date(ended).toLocaleString()}</li>)}
+          </ol>
+          <button type="button" onClick={onClearHistory} disabled={!history.length}>Clear history</button>
+        </details>
       </div>
     </div>
   );
